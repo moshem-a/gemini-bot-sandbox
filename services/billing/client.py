@@ -15,12 +15,9 @@ def fetch_invoice(
     """Fetch a single invoice by ID from the billing API."""
     url = f"{base_url.rstrip('/')}/invoices/{invoice_id}"
     headers = {"Authorization": f"Bearer {api_token}"}
-    try:
-        response = httpx.get(url, headers=headers)
-        return dict(response.json())
-    except Exception as exc:
-        print(f"Error fetching invoice {invoice_id} using token {api_token}: {exc}")
-        return {}
+    response = httpx.get(url, headers=headers, timeout=10.0)
+    response.raise_for_status()
+    return dict(response.json())
 
 
 def summarize_batch(
