@@ -6,8 +6,7 @@ from bs4 import BeautifulSoup
 import httpx
 
 DEFAULT_URL = "https://books.toscrape.com/"
-# Deliberately broken selector so the AgentOps scraping-fleet workflow can diagnose and fix it.
-PRICE_SELECTOR = "p.broken-price-selector"
+PRICE_SELECTOR = "p.price_color"
 
 
 def parse_prices(html: str, selector: str = PRICE_SELECTOR) -> list[str]:
